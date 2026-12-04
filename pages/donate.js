@@ -33,9 +33,9 @@ const VENMO_URL = "https://www.venmo.com/u/SantasVolunteers";
 
 function DonateButton({ donationValue, director }) {
   return (
-    <div style={{ width: "100%" }}>
+    <>
       <Button
-        className="primary btn-block custom-solid-button"
+        className="primary btn-block custom-solid-button venmo-link"
         href={VENMO_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -47,7 +47,7 @@ function DonateButton({ donationValue, director }) {
         {donationValue > 0 ? <b>${donationValue}</b> : "your amount"}, and in the
         note write <b>Director: {director || "N/A"}</b>.
       </p>
-    </div>
+    </>
   );
 }
 
