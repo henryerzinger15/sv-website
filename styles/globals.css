@@ -341,3 +341,14 @@ div#home-right img {
   border-color: #3d95ce;
 }
 
+/* --- Venmo link styled like the PayPal button --- */
+.custom-solid-button.venmo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.custom-solid-button.venmo-link:hover {
+  color: white;
+}
