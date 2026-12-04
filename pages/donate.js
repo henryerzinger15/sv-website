@@ -27,25 +27,35 @@ const AmountButton = ({ value, active, onClick }) => (
   </Button>
 );
 
-// --- DonateButton component ---
+// --- Helper functions (defined once, outside the component) ---
 
-const VENMO_URL = "https://venmo.com/u/santasvolunteers";
+function isMobile() {
+  return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+}
+
+function openVenmo({ username, amount = 0, note = "" }) {
+  // On mobile, omit the note to avoid + space issues
+  const noteParam = isMobile() ? "" : `&note=${encodeURIComponent(note)}`;
+  const url = `https://venmo.com/${username}?txn=pay&amount=${amount}${noteParam}`;
+  window.open(url, "_blank");
+}
+
+// --- DonateButton component ---
 
 function DonateButton({ donationValue, director }) {
   return (
-    <div style={{ width: "100%" }}>
-      <Button
-        className="primary btn-block custom-solid-button"
-        onClick={() => window.open(VENMO_URL, "_blank", "noopener,noreferrer")}
-      >
-        Donate with Venmo
-      </Button>
-      <p style={{ marginTop: 8 }}>
-        On Venmo, tap <b>Donate</b>, enter{" "}
-        {donationValue > 0 ? <b>${donationValue}</b> : "your amount"}, and in the
-        note write <b>Director: {director || "N/A"}</b>.
-      </p>
-    </div>
+    <Button
+      className="primary btn-block custom-solid-button"
+      onClick={() => {
+        openVenmo({
+          username: "santasvolunteers",
+          amount: donationValue || 0,
+          note: `Donation via website - Director: ${director || "N/A"}`
+        });
+      }}
+    >
+      Donate with Venmo
+    </Button>
   );
 }
 
